@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yeturu Thanvi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04050a;
+  --card: rgba(255,255,255,.055);
+  --line: rgba(255,255,255,.12);
+  --text: #f7f8ff;
+  --muted: #a8aec5;
+  --cyan: #39d9ff;
+  --blue: #5d8cff;
+  --violet: #9b65ff;
+  --pink: #ff5fd4;
+  --green: #40f5b3;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin:0; font-family: Inter, sans-serif; color: var(--text); background: var(--bg); overflow-x:hidden;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-4;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(57,217,255,.18), transparent 32%),
+    radial-gradient(circle at 80% 20%, rgba(155,101,255,.18), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(255,95,212,.10), transparent 34%),
+    #04050a;
+}
+body::after {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-3; opacity:.16;
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+a { color: inherit; text-decoration:none; }
+button { font: inherit; }
+
+/* Splash */
+#splash {
+  position:fixed; inset:0; z-index:9999; background:#000; display:grid; place-items:center; overflow:hidden;
+}
+.splash-inner { width:min(1150px,92vw); display:flex; justify-content:center; align-items:center; gap:.35em; }
+.sword {
+  font-family:"Space Grotesk", Inter, sans-serif; font-size:clamp(3.6rem,12vw,10rem); font-weight:700; letter-spacing:-.08em;
+  color:white; line-height:.88; text-shadow:0 0 24px rgba(255,255,255,.25);
+}
+.sleft { transform:translateX(-120vw); animation: leftIn 1.35s cubic-bezier(.16,1,.3,1) .25s forwards; }
+.sright { transform:translateX(120vw); animation: rightIn 1.35s cubic-bezier(.16,1,.3,1) .25s forwards; }
+.sbar { position:absolute; bottom:18%; height:2px; width:0; background:linear-gradient(90deg, transparent, var(--cyan), white, var(--violet), transparent); animation: barIn .95s ease 1.05s forwards; }
+#splash.out { animation: splashOut .85s ease forwards; }
+@keyframes leftIn { to { transform:translateX(0); } }
+@keyframes rightIn { to { transform:translateX(0); } }
+@keyframes barIn { to { width:min(720px,72vw); } }
+@keyframes splashOut { to { opacity:0; visibility:hidden; transform:scale(1.04); } }
+
+/* Nav */
+.nav {
+  position:fixed; top:16px; left:50%; transform:translateX(-50%) translateY(-90px); opacity:0; z-index:900;
+  width:min(1120px,92vw); padding:12px 16px; border:1px solid var(--line); border-radius:22px;
+  background:rgba(6,8,18,.70); backdrop-filter:blur(18px); display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 0 35px rgba(57,217,255,.08); transition:.45s ease;
+}
+.nav.show { transform:translateX(-50%) translateY(0); opacity:1; }
+.logo { font-weight:900; letter-spacing:-.05em; }
+.links { display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; }
+.links button {
+  border:0; background:transparent; color:#cbd1e9; padding:9px 12px; border-radius:999px; cursor:pointer; transition:.2s;
+}
+.links button.active, .links button:hover {
+  color:#fff; background:linear-gradient(90deg, rgba(57,217,255,.14), rgba(155,101,255,.14));
+  box-shadow:0 0 18px rgba(93,140,255,.25), inset 0 0 0 1px rgba(255,255,255,.10);
+}
+
+/* Hero */
+.hero {
+  min-height:100vh; padding:80px 7vw 50px; display:grid; place-items:center; position:relative; overflow:hidden;
+}
+.hero-wrap { display:grid; grid-template-columns:.92fr 1.08fr; gap:52px; align-items:center; width:min(1180px,100%); }
+.avatar-stage { position:relative; display:grid; place-items:center; min-height:460px; }
+.orbit {
+  position:absolute; border-radius:50%; border:1px solid rgba(57,217,255,.22); animation: spin 14s linear infinite;
+}
+.orbit.one { width:310px; height:310px; }
+.orbit.two { width:370px; height:370px; border-style:dashed; border-color:rgba(155,101,255,.18); animation-direction:reverse; animation-duration:18s; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.avatar-card {
+  position:relative; width:min(330px,78vw); aspect-ratio:1; border-radius:50%; padding:8px;
+  background:conic-gradient(from 180deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+  box-shadow:0 0 55px rgba(57,217,255,.25), 0 0 90px rgba(155,101,255,.16);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-16px); } }
+.avatar-card img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:50%; border:10px solid #060814; display:block; }
+.blink {
+  position:absolute; inset:18px; border-radius:50%; background:#060814; opacity:0; animation: blink 5.5s infinite; pointer-events:none;
+}
+@keyframes blink { 0%,92%,100%{opacity:0} 94%,96%{opacity:.92} }
+.wave { display:flex; gap:4px; justify-content:center; position:absolute; bottom:-34px; left:0; right:0; }
+.wave span { width:4px; height:12px; border-radius:8px; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation: wave .45s ease-in-out infinite alternate; }
+.wave span:nth-child(2){animation-delay:.08s} .wave span:nth-child(3){animation-delay:.16s} .wave span:nth-child(4){animation-delay:.04s} .wave span:nth-child(5){animation-delay:.12s}
+.wave.silent span { height:4px; opacity:.35; animation:none; }
+@keyframes wave { to { transform:scaleY(2.1); background:var(--violet); } }
+
+.speech {
+  position:absolute; right:-58px; top:52px; width:min(360px,80vw); padding:20px 22px; border-radius:26px 26px 26px 8px;
+  background:rgba(8,12,28,.76); backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 38px rgba(57,217,255,.16); opacity:0; transform:translateY(12px) scale(.96); transition:.45s ease;
+}
+.speech.show { opacity:1; transform:translateY(0) scale(1); }
+.speech b { color:var(--cyan); font-size:.76rem; letter-spacing:.12em; }
+.speech p { min-height:58px; margin:10px 0 0; line-height:1.6; color:#f6f8ff; }
+.cursor { display:inline-block; width:2px; height:1em; background:var(--cyan); margin-left:2px; animation:cur .75s step-end infinite; vertical-align:middle; }
+@keyframes cur { 50%{opacity:0} }
+
+.hero-copy h1 {
+  font-family:"Space Grotesk"; font-size:clamp(2.7rem,7vw,6.8rem); line-height:.9; letter-spacing:-.08em; margin:0 0 18px;
+}
+.grad { background:linear-gradient(90deg, #fff, var(--cyan), var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-copy .intro { color:var(--muted); line-height:1.75; font-size:1.08rem; max-width:660px; }
+.menu { display:flex; flex-wrap:wrap; gap:13px; margin-top:34px; opacity:0; transform:translateY(22px); transition:.55s ease; }
+.menu.show { opacity:1; transform:translateY(0); }
+.menu button {
+  min-width:150px; min-height:78px; border:1px solid rgba(255,255,255,.14); border-radius:22px; color:white; cursor:pointer;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+  transition:.25s ease; font-weight:800; letter-spacing:-.02em;
+}
+.menu button:hover { transform:translateY(-8px); box-shadow:0 0 26px rgba(57,217,255,.22), inset 0 0 0 1px rgba(57,217,255,.25); }
+
+/* Common sections */
+.section { min-height:100vh; padding:115px 7vw 70px; max-width:1440px; margin:0 auto; }
+.title { font-family:"Space Grotesk"; font-size:clamp(2.7rem,7vw,6.4rem); line-height:.9; letter-spacing:-.08em; margin:0 0 35px; }
+.card {
+  border:1px solid var(--line); background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); border-radius:30px;
+  backdrop-filter:blur(14px); box-shadow:0 0 38px rgba(93,140,255,.10);
+}
+.muted { color:var(--muted); line-height:1.75; }
+.kicker { color:var(--cyan); letter-spacing:.16em; text-transform:uppercase; font-weight:800; font-size:.78rem; }
+
+/* Education */
+.edu-grid { display:grid; grid-template-columns:1fr .95fr; gap:28px; align-items:center; }
+.edu-info { padding:34px; }
+.edu-info h3 { font-size:clamp(1.8rem,3vw,3rem); letter-spacing:-.06em; margin:10px 0 12px; }
+.edu-row { margin-top:22px; display:grid; gap:12px; }
+.edu-row div { border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.045); border-radius:18px; padding:15px; }
+.college { padding:14px; overflow:hidden; }
+.college img { width:100%; height:420px; object-fit:cover; border-radius:24px; transition:.45s; }
+.college:hover img { transform:scale(1.055); }
+
+/* Work */
+.work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.work-card { padding:25px; min-height:330px; display:flex; flex-direction:column; }
+.work-card h3 { margin:12px 0 8px; letter-spacing:-.04em; }
+.duration { color:#c9d0ff; font-weight:800; margin-bottom:15px; }
+.btn-row { margin-top:auto; display:flex; flex-wrap:wrap; gap:9px; }
+.btn {
+  border:0; border-radius:999px; padding:10px 14px; color:#fff; cursor:pointer; font-weight:800;
+  background:linear-gradient(90deg, rgba(57,217,255,.85), rgba(155,101,255,.85));
+}
+.btn.ghost { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.13); }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+
+/* Projects */
+.projects-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+.project-card { overflow:hidden; cursor:pointer; transition:.28s ease; }
+.project-card:hover { transform:translateY(-10px); box-shadow:0 0 38px rgba(57,217,255,.18); }
+.project-card .image { height:245px; background:#0b1024; overflow:hidden; position:relative; }
+.project-card .image img { width:100%; height:100%; object-fit:cover; transition:.4s ease; }
+.project-card:hover .image img { transform:scale(1.07); }
+.placeholder {
+  width:100%; height:100%; display:grid; place-items:center; font-size:3rem; background:radial-gradient(circle at top, rgba(57,217,255,.25), rgba(155,101,255,.09), #070914);
+}
+.project-card .info { padding:18px; }
+.badge { display:inline-flex; padding:7px 10px; border-radius:999px; background:rgba(57,217,255,.09); border:1px solid rgba(57,217,255,.17); color:#dff8ff; font-size:.73rem; }
+.project-card h3 { margin:12px 0 0; font-size:1.2rem; letter-spacing:-.04em; }
+
+/* Achievements */
+.ach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.ach-card { overflow:hidden; cursor:pointer; transition:.25s ease; }
+.ach-card:hover { transform:translateY(-8px); box-shadow:0 0 28px rgba(155,101,255,.18); }
+.ach-img { height:250px; background:rgba(255,255,255,.04); display:grid; place-items:center; overflow:hidden; }
+.ach-img img { width:100%; height:100%; object-fit:contain; padding:10px; transition:.35s; }
+.ach-card:hover img { transform:scale(1.04); }
+.ach-card .info { padding:18px; }
+.ach-card h3 { font-size:1rem; line-height:1.35; margin:10px 0 0; }
+
+/* Contact */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.contact-box { padding:32px; }
+.contact-links { display:grid; gap:12px; margin-top:22px; }
+.contact-links a, .contact-links div { display:flex; justify-content:space-between; gap:12px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.045); border-radius:18px; padding:15px; color:#e8ecff; }
+
+/* Modal */
+.modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.76); backdrop-filter:blur(10px); z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-bg.open { display:flex; }
+.modal { width:min(980px,96vw); max-height:88vh; overflow:auto; padding:28px; position:relative; }
+.close { position:sticky; top:0; float:right; border:0; width:42px; height:42px; border-radius:999px; background:rgba(255,255,255,.12); color:white; font-size:1.3rem; cursor:pointer; z-index:3; }
+.modal h2 { font-family:"Space Grotesk"; font-size:clamp(2rem,5vw,4.5rem); letter-spacing:-.08em; line-height:.9; margin:8px 0 14px; }
+.modal-img { width:100%; max-height:70vh; object-fit:contain; border-radius:22px; background:rgba(255,255,255,.04); }
+.features { display:grid; grid-template-columns:1fr 1fr; gap:10px; list-style:none; padding:0; }
+.features li { border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.045); padding:12px; }
+.tech { margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; }
+.tech span { padding:8px 10px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10); color:#dbe3ff; font-size:.82rem; }
+
+/* Reveal */
+.reveal { opacity:0; transform:translateY(28px); transition:.75s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+@media(max-width:1050px) {
+  .hero-wrap, .edu-grid, .contact-grid { grid-template-columns:1fr; }
+  .speech { position:relative; right:auto; top:auto; margin-top:28px; border-radius:26px; }
+  .work-grid, .projects-grid, .ach-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:680px) {
+  .section { padding:100px 5vw 55px; }
+  .hero { padding:78px 5vw 45px; }
+  .links button { font-size:.72rem; padding:7px 8px; }
+  .nav { align-items:flex-start; gap:10px; flex-direction:column; }
+  .work-grid, .projects-grid, .ach-grid { grid-template-columns:1fr; }
+  .features { grid-template-columns:1fr; }
+  .college img { height:280px; }
+  .avatar-stage { min-height:380px; }
+  .menu button { min-width:100%; }
+}
+
+/* FINAL FIX: show full project template images without cropping */
+.projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 32px !important;
+}
+.project-card {
+  border-radius: 34px !important;
+  overflow: hidden !important;
+}
+.project-card .image {
+  height: auto !important;
+  min-height: unset !important;
+  aspect-ratio: 16 / 9 !important;
+  background: #050914 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+}
+.project-card .image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 0 !important;
+  background: #050914 !important;
+  transform: none !important;
+}
+.project-card:hover .image img {
+  transform: none !important;
+}
+.project-card .info {
+  padding: 20px 22px 24px !important;
+}
+@media(max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .project-card .image {
+    aspect-ratio: 16 / 9 !important;
+    padding: 8px !important;
+  }
+}
+
+
+/* Resume section */
+.resume-grid {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:28px;
+  align-items:center;
+}
+.resume-preview-card {
+  padding:16px;
+  overflow:hidden;
+}
+.resume-preview-card img {
+  width:100%;
+  max-height:720px;
+  object-fit:contain;
+  border-radius:22px;
+  background:#fff;
+  display:block;
+}
+.resume-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px;
+}
+.resume-highlight {
+  padding:32px;
+}
+.resume-points {
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
+.resume-points div {
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.045);
+  border-radius:18px;
+  padding:14px 16px;
+}
+.resume-mini-title {
+  font-size:clamp(1.7rem,3vw,3.2rem);
+  letter-spacing:-.06em;
+  margin:10px 0 12px;
+}
+#resumeFrame {
+  width:100%;
+  height:78vh;
+  border:0;
+  border-radius:22px;
+  background:#fff;
+}
+@media(max-width:1050px) {
+  .resume-grid { grid-template-columns:1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-inner">
+    <div class="sword sleft">YETURU</div>
+    <div class="sword sright">THANVI</div>
+    <div class="sbar"></div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="logo">Thanvi.dev</div>
+  <div class="links">
+    <button data-to="education">Education</button>
+    <button data-to="work">Work</button>
+    <button data-to="projects">Projects</button>
+    <button data-to="achievements">Achievements</button>
+    <button data-to="resume">Resume</button>
+    <button data-to="contact">Contact</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-wrap">
+    <div class="avatar-stage">
+      <div class="orbit one"></div><div class="orbit two"></div>
+      <div class="avatar-card" id="avatar">
+        <img src="assets/asset_01.jpg" alt="Yeturu Thanvi avatar">
+        <div class="blink"></div>
+        <div class="wave silent" id="wave"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="speech" id="speech">
+        <b>THANVI.DEV</b>
+        <p id="talkText"></p>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="kicker">Aspiring Software Engineer</div>
+      <h1>Hi, I’m <span class="grad">Thanvi.</span></h1>
+      <p class="intro">I build Android, full-stack, AI-powered, and visually engaging web applications. I also use AI tools effectively for development, debugging, UI ideation, and documentation.</p>
+      <div class="menu" id="menu">
+        <button data-to="education">Education</button>
+        <button data-to="work">Work Experience</button>
+        <button data-to="projects">Projects</button>
+        <button data-to="achievements">Achievements</button>
+        <button data-to="resume">Resume</button>
+        <button data-to="contact">Contact</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="education">
+  <h2 class="title reveal">EDUC<span class="grad">ATION</span></h2>
+  <div class="edu-grid">
+    <div class="edu-info card reveal">
+      <div class="kicker">Academic Background</div>
+      <h3>B.Tech — Computer Science and Engineering</h3>
+      <p class="muted">Focused on software engineering, Android development, full-stack web development, AI/ML, computer vision, web design, and system-level engineering.</p>
+      <div class="edu-row">
+        <div><b>College</b><br><span class="muted">Saveetha School of Engineering, Chennai</span></div>
+        <div><b>Duration</b><br><span class="muted">2023 – 2027</span></div>
+        <div><b>CGPA</b><br><span class="muted">8.9 / 10</span></div>
+      </div>
+    </div>
+    <div class="college card reveal"><img src="assets/asset_01.png" alt="Saveetha School of Engineering"></div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <h2 class="title reveal">WORK <span class="grad">EXPERIENCE</span></h2>
+  <div class="work-grid">
+    <article class="work-card card reveal">
+      <div class="kicker">Remote Contract</div>
+      <h3>Android OS Developer & QA Engineer</h3>
+      <div class="duration">Jan 2026 – Apr 2026</div>
+      <p class="muted">Worked on PrivacyGuard OS and ECG Digitization Pipeline: AOSP privacy controls, QA testing, and 12-lead ECG scan digitization workflows.</p>
+      <div class="btn-row"><button class="btn" onclick="openProject('privacyguard-os')">View PrivacyGuard OS</button><button class="btn ghost" onclick="openProject('ecg')">View ECG Pipeline</button></div>
+    </article>
+    <article class="work-card card reveal">
+      <div class="kicker">WearableMEMS Pvt Ltd</div>
+      <h3>AI Intern</h3>
+      <div class="duration">Aug 2025 – Jan 2026</div>
+      <p class="muted">Built the Animatronic Eye/Mouth Bot with eye blink movement, mouth movement, face detection, voice interaction, and sensor-based control.</p>
+      <div class="btn-row"><button class="btn" onclick="openProject('animatronic')">View Animatronic Bot</button></div>
+    </article>
+    <article class="work-card card reveal">
+      <div class="kicker">Burger Prime</div>
+      <h3>Security Review Assignment</h3>
+      <div class="duration">April 2026</div>
+      <p class="muted">Performed Burger Prime security and performance review: session behavior, account flow issues, image loading, payment visibility, and UX bugs.</p>
+      <div class="btn-row"><button class="btn" onclick="openProject('burger')">View Security Review</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2 class="title reveal">PRO<span class="grad">JECTS</span></h2>
+  <p class="muted reveal" style="max-width:720px;margin-top:-20px;margin-bottom:28px">Simple visual gallery — click any project to view details.</p>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<section class="section" id="achievements">
+  <h2 class="title reveal">ACHIEVE<span class="grad">MENTS</span></h2>
+  <div class="ach-grid" id="achievementsGrid"></div>
+</section>
+
+
+<section class="section" id="resume">
+  <h2 class="title reveal">RES<span class="grad">UME</span></h2>
+  <div class="resume-grid">
+    <div class="resume-preview-card card reveal">
+      <img src="assets/asset_02.png" alt="Yeturu Thanvi Resume Preview">
+    </div>
+    <div class="resume-highlight card reveal">
+      <div class="kicker">Quick Profile</div>
+      <h3 class="resume-mini-title">Software Engineering Fresher</h3>
+      <p class="muted">CSE undergraduate with hands-on experience in Android, full-stack web development, AI/ML, computer vision, and system-level engineering.</p>
+      <div class="resume-points">
+        <div><b>Core Strength</b><br><span class="muted">Android · Full Stack · AI/ML · Web/UI Design</span></div>
+        <div><b>Experience</b><br><span class="muted">Remote Contract · AI Internship · Security Review</span></div>
+        <div><b>Education</b><br><span class="muted">B.Tech CSE · CGPA 8.9 / 10</span></div>
+      </div>
+      <div class="resume-actions">
+        <button class="btn" onclick="openResume()">View Resume</button>
+        <a class="btn ghost" href="assets/Yeturu_Thanvi_Resume.pdf" download="Yeturu_Thanvi_Resume.pdf">Download Resume</a>
+        <button class="btn ghost" onclick="sharePortfolio()">Share Portfolio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2 class="title reveal">CON<span class="grad">TACT</span></h2>
+  <div class="contact-grid">
+    <div class="contact-box card reveal">
+      <h3 style="font-size:2rem;letter-spacing:-.05em;margin:0 0 12px;">Let’s connect.</h3>
+      <p class="muted">Open to software engineering internships, full-stack development roles, Android development opportunities, and AI-powered project work.</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn" href="mailto:ythanvi2@gmail.com">Email Me</a>
+        <a class="btn ghost" href="https://github.com/Thanvi-reddy" target="_blank">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/yeturu-thanvi" target="_blank">LinkedIn</a>
+        <a class="btn ghost" href="assets/Yeturu_Thanvi_Resume.pdf" target="_blank">Open Resume</a>
+      </div>
+    </div>
+    <div class="contact-box card reveal">
+      <div class="kicker">Details</div>
+      <div class="contact-links">
+        <a href="mailto:ythanvi2@gmail.com"><b>Email</b><span>ythanvi2@gmail.com</span></a>
+        <a target="_blank" href="https://github.com/Thanvi-reddy"><b>GitHub</b><span>Thanvi-reddy</span></a>
+        <a target="_blank" href="https://linkedin.com/in/yeturu-thanvi"><b>LinkedIn</b><span>yeturu-thanvi</span></a>
+        <a target="_blank" href="https://leetcode.com/u/Y_Thanvireddy/"><b>LeetCode</b><span>Y_Thanvireddy</span></a>
+        <a href="assets/Yeturu_Thanvi_Resume.pdf" target="_blank"><b>Resume</b><span>Open PDF</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-bg" id="projectModal">
+  <div class="modal card">
+    <button class="close" onclick="closeModal('projectModal')">×</button>
+    <div id="projectContent"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="achievementModal">
+  <div class="modal card">
+    <button class="close" onclick="closeModal('achievementModal')">×</button>
+    <div id="achievementContent"></div>
+  </div>
+</div>
+
+<script>
+const projects = [{"id":"pancreascan-app","name":"PancreaScan App","tag":"Healthcare AI \u00b7 Android","img":"assets/asset_03.png","overview":"Medical AI Android app for pancreatic CT scan analysis with on-device inference for normal/abnormal detection.","features":["CT scan analysis","On-device AI inference","Patient history","Report generation","Federated learning workflow"],"tech":["Android","TFLite","YOLOv8","OpenCV","PHP","Federated Learning"],"role":"Built the Android app workflow, AI integration, report flow, and privacy-first scan experience.","gh":"https://github.com/Thanvi-reddy/PancreaScan"},{"id":"pancreascan-web","name":"PancreaScan Web","tag":"Healthcare AI \u00b7 Web","img":"assets/asset_04.png","overview":"Web version of PancreaScan for showcasing pancreatic scan analysis and AI model workflow.","features":["Responsive web UI","AI workflow presentation","Deployment-ready frontend","Model file handling"],"tech":["React","Vite","Netlify","Git LFS"],"role":"Created the web interface and deployment workflow.","gh":"https://github.com/Thanvi-reddy"},{"id":"privacyguard-os","name":"PrivacyGuard OS","tag":"Android Systems \u00b7 Contract","img":"assets/asset_05.png","overview":"Privacy-focused Android OS concept/work built around AOSP and system-level privacy controls.","features":["HAL-level privacy controls","App behavior monitoring","Tracker filtering","QA testing"],"tech":["AOSP","Android","Linux","HAL","QA"],"role":"Worked on Android OS development and QA testing flows.","gh":"https://github.com/Thanvi-reddy"},{"id":"fall-detection","name":"Fall Detection System","tag":"Computer Vision","img":"assets/asset_06.png","overview":"Real-time fall detection algorithm for both single-person and multiple-person/crowd scenarios.","features":["Pose landmark extraction","Motion-triggered recording","LSTM sequence classification","Single and multi-person support"],"tech":["Python","OpenCV","MediaPipe","YOLO Pose","LSTM"],"role":"Built the detection pipeline, feature extraction, and model workflow.","gh":"https://github.com/Thanvi-reddy/Fall-Detection-Algorithm"},{"id":"ecg","name":"ECG Digitization Pipeline","tag":"Healthcare AI \u00b7 Contract","img":"assets/asset_07.png","overview":"Pipeline to convert paper ECG scans into structured digital signal format for analysis.","features":["ECG scan processing","Signal extraction","Batch handling","Diagnostic-ready output"],"tech":["Python","OpenCV","Image Processing"],"role":"Worked on image processing pipeline for ECG digitization.","gh":"https://github.com/Thanvi-reddy"},{"id":"wubble","name":"Wubble Studio","tag":"Hackathon \u00b7 Web App","img":"assets/asset_08.png","overview":"AI music orchestration app for prompt-based generation, remixing, and comparison.","features":["Prompt evolution","Remix anchors","Version history","A/B compare","Audio preview"],"tech":["React","Vite","Axios","Framer Motion"],"role":"Built the interactive web experience and workflow UI.","gh":"https://github.com/Thanvi-reddy/wubble-hackathon-wubble-studio"},{"id":"animatronic","name":"Animatronic Eye/Mouth Bot","tag":"Internship \u00b7 AI Hardware","img":"assets/asset_09.png","overview":"AI-powered animatronic bot with eye blink, mouth movement, face detection, and voice interaction.","features":["Eye blink movement","Mouth movement","Face detection","Voice interaction","Sensor control"],"tech":["AI Modules","Sensors","Face Detection","Voice"],"role":"Worked as AI Intern on interaction and movement modules.","gh":"https://github.com/Thanvi-reddy"},{"id":"burger","name":"Burger Prime Security Review","tag":"Security \u00b7 Case Study","img":"assets/asset_10.png","overview":"Security and performance review of a live website, focused on session behavior, UX issues, and performance.","features":["Security review","Performance audit","Session testing","Bug reporting"],"tech":["Lighthouse","PageSpeed","SecurityHeaders","SSL Labs"],"role":"Tested the website and documented issues with security/performance observations.","gh":"https://github.com/Thanvi-reddy"},{"id":"blood","name":"Online Blood Bank System","tag":"Academic Web Project","img":"assets/asset_11.png","overview":"Simple web system for blood donors, blood requests, and availability tracking.","features":["Donor registration","Blood search","Request tracking","Admin workflow"],"tech":["HTML","CSS","JavaScript","PHP","MySQL"],"role":"Built a simple academic web application workflow for donor and request management.","gh":"https://github.com/Thanvi-reddy"},{"id":"learning","name":"Online Learning Platform","tag":"Academic Web Project","img":"assets/asset_12.png","overview":"Learning platform for students and teachers with courses, quizzes, and class management.","features":["Student/teacher roles","Classes","Quizzes","Learning modules"],"tech":["Web Development","Database","UI Design"],"role":"Designed and implemented learning workflows.","gh":"https://github.com/Thanvi-reddy"},{"id":"student","name":"Student Query Management","tag":"Academic Web Project","img":"assets/asset_13.png","overview":"System to manage student queries, responses, and admin communication.","features":["Query submission","Response tracking","Admin management"],"tech":["Web Development","Database","Admin Panel"],"role":"Built query and response workflow.","gh":"https://github.com/Thanvi-reddy"},{"id":"school-blockchain","name":"School Blockchain","tag":"Academic \u00b7 Blockchain","img":"assets/asset_svg_01.svg","overview":"Private blockchain-based school record system for storing attendance and marks in a tamper-resistant way.","features":["Immutable attendance records","Marks record storage","Hash-based block validation","Admin/student record workflow","Tamper-resistant academic data"],"tech":["Blockchain","Hashing","Web Development","Records Management"],"role":"Built the academic blockchain concept and workflow for secure school record management.","gh":"https://github.com/Thanvi-reddy/school-blockchain"},{"id":"forensics","name":"AI in Digital Forensics","tag":"Academic \u00b7 AI/Security","img":"assets/asset_14.png","overview":"Academic project applying AI and encryption ideas to digital forensics workflows.","features":["Forensics workflow","Encryption concept","AI-assisted analysis"],"tech":["Python","Encryption","AI Basics"],"role":"Worked on AI/security concept design.","gh":"https://github.com/Thanvi-reddy"},{"id":"surveillance","name":"Surveillance Smart System","tag":"Computer Vision","img":"assets/asset_15.png","overview":"Motion-detected smart surveillance system for automated recording and monitoring.","features":["Motion detection","Smart recording","Monitoring workflow"],"tech":["Python","OpenCV"],"role":"Built motion detection and recording workflow.","gh":"https://github.com/Thanvi-reddy"},{"id":"immuno","name":"Immuno Coverage Web App","tag":"Bioinformatics \u00b7 Full Stack","img":"assets/asset_16.png","overview":"Population coverage calculator using HLA frequency and epitope binding datasets.","features":["Coverage calculation","HLA data handling","Epitope processing","Heatmap visualization"],"tech":["React","Node.js","JSON","Database"],"role":"Planned and built data-driven bioinformatics workflow.","gh":"https://github.com/Thanvi-reddy"},{"id":"agrishakti","name":"AgriShakti","tag":"Case Study \u00b7 Agrifood","img":"assets/asset_17.png","overview":"Agrifood ecosystem platform connecting farmers, buyers, women SHGs, and NGOs.","features":["Farmer guidance","Buyer connection","Surplus redistribution","Demand forecasting","Waste analytics"],"tech":["Product Design","Web/App Concept","Data Sources"],"role":"Designed the concept, workflow, and impact model.","gh":"https://github.com/Thanvi-reddy"}];
+const achievements = [{"title":"Oracle Certified Professional \u2014 Java SE 11 Developer","type":"Certification","img":"assets/asset_02.jpg","detail":"Oracle Java SE 11 professional certification."},{"title":"Oracle Database SQL Certified Specialist","type":"Certification","img":"assets/asset_03.jpg","detail":"Oracle SQL certification for relational database fundamentals."},{"title":"Microsoft Power BI Certificate","type":"Certification","img":"assets/asset_18.png","detail":"Microsoft Power BI certification for data analysis and dashboards."},{"title":"Best Poster Award \u2014 Tech Star Summit 2024","type":"Award","img":"assets/asset_04.jpg","detail":"Best Poster Award at Tech Star Summit 2024."},{"title":"SRM National Conference / Oral Presentation","type":"Conference","img":"assets/asset_05.jpg","detail":"National conference certificate from SRM."},{"title":"Toastmasters International Member Certificate","type":"Membership","img":"assets/asset_06.jpg","detail":"Toastmasters membership certificate for communication development."},{"title":"Infosys \u2014 Programming Fundamentals using Python Part 1","type":"Certification","img":"assets/asset_19.png","detail":"Infosys Springboard course completion certificate for Programming Fundamentals using Python - Part 1, issued on June 8, 2025."}];
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('splash').classList.add('out'), 2050);
+  setTimeout(startTalking, 2650);
+});
+
+const lines = [
+  "Hi, I’m Thanvi 👋",
+  "Welcome to my portfolio.",
+  "I’m a CSE student and aspiring Software Engineer.",
+  "I build Android, full-stack, AI-powered, and web applications.",
+  "Scroll down to explore my work."
+];
+
+function typeLine(text, cb) {
+  const box = document.getElementById('talkText');
+  const wave = document.getElementById('wave');
+  box.innerHTML = "";
+  wave.classList.remove('silent');
+  let i = 0;
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  box.appendChild(cursor);
+  const timer = setInterval(() => {
+    if (i < text.length) {
+      cursor.insertAdjacentText('beforebegin', text[i++]);
+    } else {
+      clearInterval(timer);
+      cursor.remove();
+      wave.classList.add('silent');
+      setTimeout(cb, 580);
+    }
+  }, 34);
+}
+
+function startTalking() {
+  document.getElementById('speech').classList.add('show');
+  let index = 0;
+  function next() {
+    if (index >= lines.length) {
+      document.getElementById('menu').classList.add('show');
+      return;
+    }
+    typeLine(lines[index++], next);
+  }
+  next();
+}
+
+function scrollToId(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('[data-to]').forEach(btn => {
+  btn.addEventListener('click', () => scrollToId(btn.dataset.to));
+});
+
+const nav = document.getElementById('nav');
+const navBtns = [...document.querySelectorAll('.links button')];
+const sectionIds = ['education','work','projects','achievements','resume','contact'];
+
+function updateNav() {
+  nav.classList.toggle('show', scrollY > window.innerHeight * .55);
+  let current = '';
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && scrollY >= el.offsetTop - 260) current = id;
+  });
+  navBtns.forEach(b => b.classList.toggle('active', b.dataset.to === current));
+}
+window.addEventListener('scroll', updateNav);
+updateNav();
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+
+function openResume() {
+  document.getElementById('resumeModal').classList.add('open');
+}
+
+function sharePortfolio() {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({
+      title: 'Yeturu Thanvi Portfolio',
+      text: 'Check out Yeturu Thanvi’s portfolio',
+      url: url
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => alert('Portfolio link copied!'));
+  } else {
+    alert('Copy this link: ' + url);
+  }
+}
+
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = projects.map(p => `
+    <article class="project-card card reveal" onclick="openProject('${p.id}')">
+      <div class="image">${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<div class="placeholder">🧩</div>`}</div>
+      <div class="info">
+        <span class="badge">${p.tag}</span>
+        <h3>${p.name}</h3>
+      </div>
+    </article>
+  `).join('');
+  document.querySelectorAll('#projectsGrid .reveal').forEach(el => revealObs.observe(el));
+}
+
+function renderAchievements() {
+  const grid = document.getElementById('achievementsGrid');
+  grid.innerHTML = achievements.map((a, i) => `
+    <article class="ach-card card reveal" onclick="openAchievement(${i})">
+      <div class="ach-img"><img src="${a.img}" alt="${a.title}"></div>
+      <div class="info">
+        <span class="badge">${a.type}</span>
+        <h3>${a.title}</h3>
+      </div>
+    </article>
+  `).join('');
+  document.querySelectorAll('#achievementsGrid .reveal').forEach(el => revealObs.observe(el));
+}
+
+function openProject(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  scrollToId('projects');
+  setTimeout(() => {
+    document.getElementById('projectContent').innerHTML = `
+      <span class="badge">${p.tag}</span>
+      <h2>${p.name}</h2>
+      ${p.img ? `<img class="modal-img" src="${p.img}" alt="${p.name}">` : ''}
+      <h3>Overview</h3>
+      <p class="muted">${p.overview}</p>
+      <h3>Key Features</h3>
+      <ul class="features">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <h3>Tech Stack</h3>
+      <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+      <h3>My Role</h3>
+      <p class="muted">${p.role}</p>
+      <div class="btn-row" style="margin-top:22px">
+        ${p.gh ? `<a class="btn" target="_blank" href="${p.gh}">GitHub</a>` : `<button class="btn" disabled>GitHub link to add</button>`}
+      </div>
+    `;
+    document.getElementById('projectModal').classList.add('open');
+  }, 450);
+}
+
+function openAchievement(i) {
+  const a = achievements[i];
+  document.getElementById('achievementContent').innerHTML = `
+    <span class="badge">${a.type}</span>
+    <h2>${a.title}</h2>
+    <img class="modal-img" src="${a.img}" alt="${a.title}">
+    <p class="muted" style="margin-top:18px">${a.detail}</p>
+  `;
+  document.getElementById('achievementModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-bg').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    closeModal('projectModal'); closeModal('achievementModal'); closeModal('resumeModal');
+  }
+});
+
+renderProjects();
+renderAchievements();
+</script>
+
+<div class="modal-bg" id="resumeModal">
+  <div class="modal card">
+    <button class="close" onclick="closeModal('resumeModal')">×</button>
+    <h2>Resume</h2>
+    <iframe id="resumeFrame" src="assets/Yeturu_Thanvi_Resume.pdf"></iframe>
+    <div class="btn-row" style="margin-top:18px">
+      <a class="btn" href="assets/Yeturu_Thanvi_Resume.pdf" download="Yeturu_Thanvi_Resume.pdf">Download Resume</a>
+      <button class="btn ghost" onclick="sharePortfolio()">Share Portfolio</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
